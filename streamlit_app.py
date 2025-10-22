@@ -3,7 +3,7 @@ import streamlit as st
 import requests
 import os
 
-BACKEND_URL = os.getenv("BACKEND_URL", "http://localhost:8000")
+BACKEND_URL = os.getenv("BACKEND_URL", "https://mlops-backend-xpbe.onrender.com/")
 
 st.title("🌸 Iris Species Classifier")
 st.markdown("### A simple tool to classify Iris flowers based on their measurements")
