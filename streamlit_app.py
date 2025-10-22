@@ -1,9 +1,9 @@
-# frontend/streamlit_app.py
 import streamlit as st
 import requests
 import os
 
-BACKEND_URL = os.getenv("BACKEND_URL", "https://mlops-backend-xpbe.onrender.com/")
+# Ensure BACKEND_URL always ends with exactly one '/'
+BACKEND_URL = os.getenv("BACKEND_URL", "https://mlops-backend-xpbe.onrender.com/").rstrip("/") + "/"
 
 st.title("🌸 Iris Species Classifier")
 st.markdown("### A simple tool to classify Iris flowers based on their measurements")
@@ -22,7 +22,7 @@ if st.button("🔍 Classify Iris Species", type="primary"):
     
     try:
         with st.spinner("🔍 Analyzing your Iris flower..."):
-            resp = requests.post(f"{BACKEND_URL}/predict", json=payload, timeout=10)
+            resp = requests.post(f"{BACKEND_URL}predict", json=payload, timeout=10)
             resp.raise_for_status()
             data = resp.json()
         
@@ -63,7 +63,7 @@ with st.sidebar:
     st.header("📊 System Status")
     
     try:
-        health_resp = requests.get(f"{BACKEND_URL}/health", timeout=5)
+        health_resp = requests.get(f"{BACKEND_URL}health", timeout=5)
         if health_resp.status_code == 200:
             health_data = health_resp.json()
             if health_data.get("status") == "ok":
@@ -81,9 +81,9 @@ st.markdown("---")
 st.markdown("### ℹ️ About This Application")
 st.markdown("""
 This application uses a machine learning model to classify Iris flowers into three species:
-- **Iris Setosa**: Typically has shorter petals and wider sepals
+- **Iris Setosa**: Typically has shorter petals and wider sepals  
 - **Iris Versicolor**: Medium-sized petals and sepals  
-- **Iris Virginica**: Usually has longer petals and narrower sepals
+- **Iris Virginica**: Usually has longer petals and narrower petals  
 
 The model uses logistic regression to provide accurate predictions with confidence scores.
 """)
